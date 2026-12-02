@@ -251,6 +251,7 @@ export const en = {
   RATING_3: '3/5 and up',
   RATING_4: '4/5 and up',
   TRIPS: 'trips',
+  MY_TRIPS: 'My trips',
   CO2: 'CO2 effect',
   FROM_YOU: 'from you',
   DRIVER_LICENSE: "Driver's License",

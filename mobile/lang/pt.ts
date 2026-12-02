@@ -251,6 +251,7 @@ export const pt = {
   RATING_3: '3/5 ou mais',
   RATING_4: '4/5 ou mais',
   TRIPS: 'viagens',
+  MY_TRIPS: 'Minhas viagens',
   CO2: 'Efeito CO2',
   FROM_YOU: 'de si',
   DRIVER_LICENSE: 'Carta de condução',

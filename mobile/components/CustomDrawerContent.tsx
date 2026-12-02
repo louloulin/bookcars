@@ -113,7 +113,18 @@ const CustomDrawerContent = ({ closeDrawer }: CustomDrawerContentProps) => {
             </Pressable>
           )}
 
-          {/* 3. About - Always Visible */}
+          {/* 3. Trips - Conditional Visibility (Logged In Only) */}
+          {loggedIn && (
+            <Pressable
+              style={[styles.menuItem, pathname === '/trips' && styles.activeMenuItem]}
+              onPress={() => navigateTo('/trips')}
+            >
+              <MaterialIcons name="local-taxi" size={24} color={pathname === '/trips' ? '#214c3c' : 'rgba(0, 0, 0, 0.54)'} />
+              <Text style={[styles.text, pathname === '/trips' && styles.activeText]}>{i18n.t('MY_TRIPS')}</Text>
+            </Pressable>
+          )}
+
+          {/* 4. About - Always Visible */}
           <Pressable
             style={[styles.menuItem, pathname === '/about' && styles.activeMenuItem]}
             onPress={() => navigateTo('/about')}

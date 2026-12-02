@@ -251,6 +251,7 @@ export const de = {
   RATING_3: '3/5 und höher',
   RATING_4: '4/5 und höher',
   TRIPS: 'Mieten',
+  MY_TRIPS: 'Meine Fahrten',
   CO2: 'CO2-Ausstoß',
   FROM_YOU: 'von Ihnen',
   DRIVER_LICENSE: 'Führerschein',

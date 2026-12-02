@@ -251,6 +251,7 @@ export const zh = {
   RATING_3: '3/5 及以上',
   RATING_4: '4/5 及以上',
   TRIPS: '次出行',
+  MY_TRIPS: '用车行程',
   CO2: '二氧化碳排放',
   FROM_YOU: '外',
   DRIVER_LICENSE: '驾驶执照',

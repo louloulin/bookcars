@@ -251,6 +251,7 @@ export const ja = {
   RATING_3: '3/5 以上',
   RATING_4: '4/5 以上',
   TRIPS: '回の利用',
+  MY_TRIPS: '用车行程',
   CO2: 'CO2 排出量',
   FROM_YOU: '先',
   DRIVER_LICENSE: '運転免許証',

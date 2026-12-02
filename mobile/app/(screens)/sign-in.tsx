@@ -11,6 +11,7 @@ import i18n from '@/lang/i18n'
 import Error from '@/components/Error'
 import * as UserService from '@/services/UserService'
 import * as helper from '@/utils/helper'
+import * as env from '@/config/env.config'
 import Switch from '@/components/Switch'
 import Header from '@/components/Header'
 import SocialLogin from '@/components/SocialLogin'
@@ -209,7 +210,9 @@ const SignInScreen = () => {
 
           <Button style={styles.component} label={i18n.t('SIGN_IN')} onPress={onPressSignIn} />
 
-          <Button style={styles.component} color="secondary" label={i18n.t('SIGN_UP')} onPress={onPressSignUp} />
+          {!env.HIDE_SIGNUP && (
+            <Button style={styles.component} color="secondary" label={i18n.t('SIGN_UP')} onPress={onPressSignUp} />
+          )}
 
           <Link style={styles.link} label={i18n.t('FORGOT_PASSWORD')} onPress={onPressForgotPassword} />
 

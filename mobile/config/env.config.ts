@@ -22,6 +22,7 @@ import {
   BC_DEPOSIT_FILTER_VALUE_3,
   BC_WEBSITE_NAME,
   BC_GOOGLE_WEB_CLIENT_ID,
+  BC_HIDE_SIGNUP,
 } from '@env'
 
 /**
@@ -98,6 +99,14 @@ export const CURRENCIES: Currency[] = [
  * @type {string}
  */
 export const APP_TYPE: string = 'frontend'
+
+/**
+ * Hide the public sign-up. Enabled for an internal system, where the
+ * accounts are created by the administrator only.
+ *
+ * @type {boolean}
+ */
+export const HIDE_SIGNUP: boolean = String(BC_HIDE_SIGNUP || 'false').toLowerCase() === 'true'
 
 /**
  * Website name.
