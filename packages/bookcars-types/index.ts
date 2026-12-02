@@ -106,7 +106,78 @@ export interface DispatchInfo {
   events: DispatchEvent[]
   mileage?: number
   fare?: number
+  fees?: ChinaFeeBreakdown
   approved?: boolean
+  /**
+   * The kind of chauffeured service the customer booked. A charter always
+   * comes with a driver: the traveller does not drive.
+   */
+  serviceType?: CharterServiceType
+  passengers?: number
+  luggage?: number
+  childSeat?: boolean
+  notes?: string
+}
+
+/**
+ * The kind of chauffeured service.
+ */
+export enum CharterServiceType {
+  AirportTransfer = 'airportTransfer',
+  Hourly = 'hourly',
+  Daily = 'daily',
+  MultiDay = 'multiDay',
+  Tour = 'tour',
+}
+
+export enum DriverStatus {
+  Available = 'available',
+  Busy = 'busy',
+  OffDuty = 'offDuty',
+}
+
+/**
+ * The driver profile: what a driver can serve and how they are rated.
+ */
+export interface DriverProfile {
+  _id?: string
+  user: string | User
+  licenseType?: string
+  licenseExpiry?: Date
+  /**
+   * The languages the driver can communicate in. An inbound traveller
+   * usually needs English or Chinese.
+   */
+  languages: string[]
+  /**
+   * The vehicle ranges the driver is allowed to serve.
+   */
+  vehicleRanges: string[]
+  /**
+   * The names of the cities the driver can serve.
+   */
+  cities: string[]
+  rating?: number
+  status: DriverStatus
+  /**
+   * The daily and hourly rates of the driver. They are used when the
+   * vehicle rate does not already include the driver.
+   */
+  dailyRate?: number
+  hourlyRate?: number
+}
+
+export interface UpsertDriverPayload {
+  userId: string
+  licenseType?: string
+  licenseExpiry?: Date
+  languages?: string[]
+  vehicleRanges?: string[]
+  cities?: string[]
+  rating?: number
+  status?: DriverStatus
+  dailyRate?: number
+  hourlyRate?: number
 }
 
 export interface AssignDispatchPayload {
@@ -144,6 +215,11 @@ export interface RequestTripPayload {
   purpose?: string
   origin?: GeoPoint
   destination?: GeoPoint
+  serviceType?: CharterServiceType
+  passengers?: number
+  luggage?: number
+  childSeat?: boolean
+  notes?: string
 }
 
 export interface ApproveDispatchPayload {
@@ -890,7 +966,7 @@ export interface UpsertBankDetailsPayload {
   showBankDetailsPage: boolean
 }
 
-export type ChinaFeeCode = 'nightService' | 'oneWay' | 'overtime' | 'mileage'
+export type ChinaFeeCode = 'nightService' | 'oneWay' | 'overtime' | 'mileage' | 'charter' | 'airportTransfer'
 
 export interface ChinaFeeItem {
   code: ChinaFeeCode

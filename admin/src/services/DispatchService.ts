@@ -57,10 +57,17 @@ export const getReports = (): Promise<bookcarsTypes.DispatchReport> =>
     .get('/api/dispatch/reports', { withCredentials: true })
     .then((res) => res.data)
 
+export interface DispatchDriver {
+  _id: string
+  fullName: string
+  phone?: string
+  profile?: bookcarsTypes.DriverProfile | null
+}
+
 /**
  * List the assignable drivers (staff only).
  */
-export const getDrivers = (): Promise<bookcarsTypes.User[]> =>
+export const getDrivers = (): Promise<DispatchDriver[]> =>
   axiosInstance
     .get('/api/dispatch/drivers', { withCredentials: true })
     .then((res) => res.data)

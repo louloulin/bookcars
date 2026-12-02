@@ -34,6 +34,14 @@ const STATUS_LABEL: Record<string, [string, string]> = {
   [bookcarsTypes.DispatchStatus.Cancelled]: ['已取消', 'Cancelled'],
 }
 
+const SERVICE_LABEL: Record<string, [string, string]> = {
+  [bookcarsTypes.CharterServiceType.AirportTransfer]: ['接送机', 'Airport transfer'],
+  [bookcarsTypes.CharterServiceType.Hourly]: ['小时包车', 'Hourly charter'],
+  [bookcarsTypes.CharterServiceType.Daily]: ['日包车', 'Daily charter'],
+  [bookcarsTypes.CharterServiceType.MultiDay]: ['多日包车', 'Multi-day charter'],
+  [bookcarsTypes.CharterServiceType.Tour]: ['包车游览', 'Guided tour'],
+}
+
 const STATUS_COLOR: Record<string, 'default' | 'info' | 'warning' | 'success' | 'error'> = {
   [bookcarsTypes.DispatchStatus.Requested]: 'default',
   [bookcarsTypes.DispatchStatus.Dispatched]: 'info',
@@ -226,6 +234,14 @@ const MyTrips = () => {
                             <Chip size="small" color="warning" variant="outlined" label={t('待审批', 'Pending approval')} />
                           )}
                           {isAssignedDriver && <Chip size="small" variant="outlined" label={t('我是司机', 'I am the driver')} />}
+                          {booking.dispatch?.serviceType && (
+                            <Chip
+                              size="small"
+                              color="primary"
+                              variant="outlined"
+                              label={SERVICE_LABEL[booking.dispatch.serviceType]?.[chinese ? 0 : 1] || booking.dispatch.serviceType}
+                            />
+                          )}
                         </Stack>
                         <Typography variant="body2" color="text.secondary">
                           {t('起点', 'From')}: {formatPoint(booking.dispatch?.origin)}
@@ -233,6 +249,18 @@ const MyTrips = () => {
                         <Typography variant="body2" color="text.secondary">
                           {t('终点', 'To')}: {formatPoint(booking.dispatch?.destination)}
                         </Typography>
+                        {(booking.dispatch?.passengers || booking.dispatch?.luggage || booking.dispatch?.childSeat) && (
+                          <Typography variant="body2" color="text.secondary">
+                            {t('乘客', 'Passengers')}: {booking.dispatch.passengers ?? '—'}
+                            {t(' · 行李', ' · Luggage')}: {booking.dispatch.luggage ?? '—'}
+                            {booking.dispatch.childSeat ? ` · ${t('需儿童座椅', 'Child seat')}` : ''}
+                          </Typography>
+                        )}
+                        {booking.dispatch?.notes && (
+                          <Typography variant="body2" color="text.secondary">
+                            {t('备注', 'Notes')}: {booking.dispatch.notes}
+                          </Typography>
+                        )}
                         <Typography variant="body2" color="text.secondary">
                           {new Date(booking.from).toLocaleString()} → {new Date(booking.to).toLocaleString()}
                         </Typography>

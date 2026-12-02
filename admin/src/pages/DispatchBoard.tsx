@@ -31,6 +31,14 @@ const STATUS_LABEL: Record<string, [string, string]> = {
   [bookcarsTypes.DispatchStatus.Cancelled]: ['已取消', 'Cancelled'],
 }
 
+const SERVICE_LABEL: Record<string, [string, string]> = {
+  [bookcarsTypes.CharterServiceType.AirportTransfer]: ['接送机', 'Airport transfer'],
+  [bookcarsTypes.CharterServiceType.Hourly]: ['小时包车', 'Hourly charter'],
+  [bookcarsTypes.CharterServiceType.Daily]: ['日包车', 'Daily charter'],
+  [bookcarsTypes.CharterServiceType.MultiDay]: ['多日包车', 'Multi-day charter'],
+  [bookcarsTypes.CharterServiceType.Tour]: ['包车游览', 'Guided tour'],
+}
+
 const STATUS_COLOR: Record<string, 'default' | 'info' | 'warning' | 'success' | 'error'> = {
   [bookcarsTypes.DispatchStatus.Requested]: 'default',
   [bookcarsTypes.DispatchStatus.Dispatched]: 'info',
@@ -75,7 +83,7 @@ const DispatchBoard = () => {
   const [user, setUser] = useState<bookcarsTypes.User>()
   const [trips, setTrips] = useState<bookcarsTypes.Booking[]>([])
   const [unassigned, setUnassigned] = useState<bookcarsTypes.Booking[]>([])
-  const [drivers, setDrivers] = useState<bookcarsTypes.User[]>([])
+  const [drivers, setDrivers] = useState<DispatchService.DispatchDriver[]>([])
   const [driverSel, setDriverSel] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -194,7 +202,7 @@ const DispatchBoard = () => {
       {user && (
         <div className="bookings">
           <WorkspaceHead title={t('派车调度', 'Dispatch')} subtitle={t('内部用车派车与行程闭环', 'Assign drivers and follow trips')} />
-          <div className="ws-body">
+          <div className="ws-body ws-body-single">
             <Box sx={{ p: 2, width: '100%' }}>
               {error && <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError('')}>{error}</Alert>}
               {notice && <Alert severity="success" sx={{ mb: 2 }} onClose={() => setNotice('')}>{notice}</Alert>}
@@ -241,9 +249,17 @@ const DispatchBoard = () => {
                               sx={{ minWidth: 180 }}
                             >
                               <MenuItem value="" disabled>{t('选择司机', 'Select driver')}</MenuItem>
-                              {drivers.map((d) => (
-                                <MenuItem key={d._id} value={d._id}>{d.fullName}{d.phone ? ` (${d.phone})` : ''}</MenuItem>
-                              ))}
+                              {drivers.map((d) => {
+                                const profile = (d as unknown as { profile?: bookcarsTypes.DriverProfile }).profile
+                                const hint = profile
+                                  ? ` · ${(profile.languages || []).join('/')} · ★${profile.rating}`
+                                  : t(' · 无档案', ' · no profile')
+                                return (
+                                  <MenuItem key={d._id} value={d._id}>
+                                    {d.fullName}{d.phone ? ` (${d.phone})` : ''}{hint}
+                                  </MenuItem>
+                                )
+                              })}
                             </Select>
                             <Button variant="contained" size="small" onClick={() => handleAssign(booking._id as string)}>
                               {t('派车', 'Assign')}
@@ -273,6 +289,9 @@ const DispatchBoard = () => {
                             <Chip size="small" color={STATUS_COLOR[status]} label={STATUS_LABEL[status]?.[chinese ? 0 : 1] || status} />
                             <Typography fontWeight={600}>{carName(booking) || t('车辆', 'Car')}</Typography>
                             <Typography color="text.secondary">{driverName(booking) || t('未指派', 'Unassigned')}</Typography>
+                            {booking.dispatch?.serviceType && (
+                              <Chip size="small" variant="outlined" label={SERVICE_LABEL[booking.dispatch.serviceType]?.[chinese ? 0 : 1] || booking.dispatch.serviceType} />
+                            )}
                           </Stack>
                           <Typography variant="body2" color="text.secondary">
                             {t('起点', 'From')}: {formatPoint(booking.dispatch?.origin)}
@@ -280,6 +299,13 @@ const DispatchBoard = () => {
                           <Typography variant="body2" color="text.secondary">
                             {t('终点', 'To')}: {formatPoint(booking.dispatch?.destination)}
                           </Typography>
+                          {(booking.dispatch?.passengers || booking.dispatch?.luggage || booking.dispatch?.childSeat) && (
+                            <Typography variant="body2" color="text.secondary">
+                              {t('乘客', 'Passengers')}: {booking.dispatch.passengers ?? '—'}
+                              {t(' · 行李', ' · Luggage')}: {booking.dispatch.luggage ?? '—'}
+                              {booking.dispatch.childSeat ? ` · ${t('需儿童座椅', 'Child seat')}` : ''}
+                            </Typography>
+                          )}
                           {typeof booking.dispatch?.mileage === 'number' && (
                             <Typography variant="body2" color="text.secondary">
                               {t('里程', 'Mileage')}: {booking.dispatch.mileage} km

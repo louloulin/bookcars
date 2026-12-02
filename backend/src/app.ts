@@ -24,6 +24,7 @@ import settingRoutes from './routes/settingRoutes'
 import dashboardRoutes from './routes/dashboardRoutes'
 import mapRoutes from './routes/mapRoutes'
 import dispatchRoutes from './routes/dispatchRoutes'
+import driverRoutes from './routes/driverRoutes'
 import { webhook as stripeWebhook } from './controllers/stripeController'
 import * as helper from './utils/helper'
 
@@ -108,6 +109,7 @@ app.use('/', settingRoutes)
 app.use('/', dashboardRoutes)
 app.use('/', mapRoutes)
 app.use('/', dispatchRoutes)
+app.use('/', driverRoutes)
 
 if (env.ENABLE_SENTRY) {
   Sentry.setupExpressErrorHandler(app)

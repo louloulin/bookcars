@@ -333,6 +333,15 @@ const Header = ({
                 </ListItem>
                 <ListItem
                   onClick={() => {
+                    navigate('/drivers')
+                    handleSideMenuClose()
+                  }}
+                >
+                  <ListItemIcon><RouteOutlined /></ListItemIcon>
+                  <ListItemText primary={user?.language === 'zh' ? '司机档案' : 'Drivers'} />
+                </ListItem>
+                <ListItem
+                  onClick={() => {
                     navigate('/scheduler')
                     handleSideMenuClose()
                   }}
@@ -450,6 +459,7 @@ const Header = ({
               <NavLink to="/" end>{strings.DASHBOARD}</NavLink>
               <NavLink to="/bookings">{strings.BOOKINGS}</NavLink>
               <NavLink to="/dispatch">{user?.language === 'zh' ? '派车调度' : 'Dispatch'}</NavLink>
+              <NavLink to="/drivers">{user?.language === 'zh' ? '司机档案' : 'Drivers'}</NavLink>
               <NavLink to="/scheduler">{strings.SCHEDULER}</NavLink>
               <NavLink to="/cars">{strings.CARS}</NavLink>
               <NavLink to="/locations">{strings.LOCATIONS}</NavLink>

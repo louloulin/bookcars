@@ -4,7 +4,6 @@ import { Alert, Button, MenuItem, Paper, Select, Stack, TextField } from '@mui/m
 import * as bookcarsTypes from ':bookcars-types'
 import Layout from '@/components/Layout'
 import PageHead from '@/components/PageHead'
-import * as CarService from '@/services/CarService'
 import * as DispatchService from '@/services/DispatchService'
 import '@/assets/css/bookings.css'
 
@@ -20,6 +19,10 @@ const RequestTrip = () => {
   const [from, setFrom] = useState(toLocalInput(new Date(Date.now() + 3600 * 1000)))
   const [to, setTo] = useState(toLocalInput(new Date(Date.now() + 7200 * 1000)))
   const [purpose, setPurpose] = useState('')
+  const [serviceType, setServiceType] = useState<bookcarsTypes.CharterServiceType>(bookcarsTypes.CharterServiceType.Daily)
+  const [passengers, setPassengers] = useState('2')
+  const [luggage, setLuggage] = useState('2')
+  const [childSeat, setChildSeat] = useState(false)
   const [origin, setOrigin] = useState('')
   const [destination, setDestination] = useState('')
   const [error, setError] = useState('')
@@ -30,11 +33,8 @@ const RequestTrip = () => {
   const t = useCallback((zh: string, en: string) => (chinese ? zh : en), [chinese])
 
   useEffect(() => {
-    CarService.getCars({ includeAlreadyBookedCars: true }, 1, 100)
-      .then((data) => {
-        const result = data && data.length > 0 ? data[0] : undefined
-        setCars(result?.resultData || [])
-      })
+    DispatchService.getCharterCars()
+      .then((data) => setCars(data || []))
       .catch(() => setError(t('车辆加载失败', 'Failed to load cars')))
   }, [t])
 
@@ -56,6 +56,10 @@ const RequestTrip = () => {
         purpose: purpose || undefined,
         origin: point(origin),
         destination: point(destination),
+        serviceType,
+        passengers: Number.parseInt(passengers, 10) || undefined,
+        luggage: Number.parseInt(luggage, 10) || undefined,
+        childSeat,
       })
       setNotice(t('用车申请已提交，等待调度派车', 'Trip request submitted'))
       setTimeout(() => navigate('/my-trips'), 900)
@@ -105,6 +109,54 @@ const RequestTrip = () => {
                 />
                 <TextField label={t('起点地址', 'Origin')} value={origin} onChange={(e) => setOrigin(e.target.value)} size="small" />
                 <TextField label={t('终点地址', 'Destination')} value={destination} onChange={(e) => setDestination(e.target.value)} size="small" />
+                <Select
+                  size="small"
+                  value={serviceType}
+                  onChange={(e) => setServiceType(e.target.value as bookcarsTypes.CharterServiceType)}
+                >
+                  <MenuItem value={bookcarsTypes.CharterServiceType.AirportTransfer}>
+                    {t('接送机（含司机）', 'Airport transfer (with driver)')}
+                  </MenuItem>
+                  <MenuItem value={bookcarsTypes.CharterServiceType.Hourly}>
+                    {t('小时包车（含司机）', 'Hourly charter (with driver)')}
+                  </MenuItem>
+                  <MenuItem value={bookcarsTypes.CharterServiceType.Daily}>
+                    {t('日包车（含司机）', 'Daily charter (with driver)')}
+                  </MenuItem>
+                  <MenuItem value={bookcarsTypes.CharterServiceType.MultiDay}>
+                    {t('多日包车（含司机）', 'Multi-day charter (with driver)')}
+                  </MenuItem>
+                  <MenuItem value={bookcarsTypes.CharterServiceType.Tour}>
+                    {t('包车游览（含司机）', 'Guided tour (with driver)')}
+                  </MenuItem>
+                </Select>
+                <Stack direction="row" spacing={2}>
+                  <TextField
+                    label={t('乘客人数', 'Passengers')}
+                    type="number"
+                    value={passengers}
+                    onChange={(e) => setPassengers(e.target.value)}
+                    size="small"
+                    sx={{ width: 160 }}
+                  />
+                  <TextField
+                    label={t('行李件数', 'Luggage')}
+                    type="number"
+                    value={luggage}
+                    onChange={(e) => setLuggage(e.target.value)}
+                    size="small"
+                    sx={{ width: 160 }}
+                  />
+                </Stack>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <input
+                    type="checkbox"
+                    id="child-seat"
+                    checked={childSeat}
+                    onChange={(e) => setChildSeat(e.target.checked)}
+                  />
+                  <label htmlFor="child-seat">{t('需要儿童座椅', 'Child seat required')}</label>
+                </Stack>
                 <TextField
                   label={t('用车事由', 'Purpose')}
                   value={purpose}

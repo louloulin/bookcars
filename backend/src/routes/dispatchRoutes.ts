@@ -19,6 +19,9 @@ routes.post(routeNames.location, authJwt.verifyToken, dispatchController.updateL
 routes.get(routeNames.drivers, authJwt.verifyToken, authJwt.authSupplier, dispatchController.getDrivers)
 routes.get(routeNames.unassigned, authJwt.verifyToken, authJwt.authSupplier, dispatchController.getUnassigned)
 
+// The fleet that can be booked with a driver
+routes.get(routeNames.charterCars, authJwt.verifyTokenOptional, dispatchController.getCharterCars)
+
 // Internal trip request (any signed-in user), approval and reports (staff)
 routes.post(routeNames.request, authJwt.verifyToken, dispatchController.request)
 routes.post(routeNames.approve, authJwt.verifyToken, authJwt.authSupplier, dispatchController.approve)

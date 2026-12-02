@@ -1,8 +1,10 @@
 import { Request, Response } from 'express'
 import mongoose from 'mongoose'
 import * as bookcarsTypes from ':bookcars-types'
+import * as bookcarsHelper from ':bookcars-helper'
 import Booking from '../models/Booking'
 import Car from '../models/Car'
+import Driver from '../models/Driver'
 import User from '../models/User'
 import Setting from '../models/Setting'
 import Notification from '../models/Notification'
@@ -12,7 +14,7 @@ import * as logger from '../utils/logger'
 import * as mailHelper from '../utils/mailHelper'
 import i18n from '../lang/i18n'
 
-const { DispatchStatus, DriverAction } = bookcarsTypes
+const { DispatchStatus, DriverAction, CharterServiceType } = bookcarsTypes
 
 /**
  * Allowed state transitions of the trip lifecycle.
@@ -137,6 +139,27 @@ export const assign = async (req: Request, res: Response) => {
     const dispatch = ensureDispatch(booking)
     if (env.ENABLE_APPROVAL && !dispatch.approved) {
       res.status(400).send('Trip not approved')
+      return
+    }
+
+    //
+    // A driver profile is required for a chauffeured charter: the profile
+    // holds the vehicle ranges, the cities and the languages the driver can
+    // serve. A driver without a profile cannot be dispatched.
+    //
+    const profile = await Driver.findOne({ user: driver._id }).lean()
+    if (!profile) {
+      res.status(400).send('The driver has no driver profile')
+      return
+    }
+    if (profile.status === bookcarsTypes.DriverStatus.OffDuty) {
+      res.status(400).send('The driver is off duty')
+      return
+    }
+
+    const car = await Car.findById(booking.car).lean()
+    if (profile.vehicleRanges?.length && car?.range && !profile.vehicleRanges.includes(car.range)) {
+      res.status(400).send('The driver does not serve this vehicle range')
       return
     }
 
@@ -286,11 +309,43 @@ export const action = async (req: Request, res: Response) => {
     if (driverAction === DriverAction.Complete && typeof odometer === 'number' && startEvent?.odometer != null) {
       dispatch.mileage = Math.max(odometer - startEvent.odometer, 0)
     }
-    if (driverAction === DriverAction.Complete && typeof dispatch.mileage === 'number') {
+    if (driverAction === DriverAction.Complete) {
       const settings = await Setting.findOne({})
-      const rate = Number(settings?.mileageFee || 0)
-      if (rate > 0) {
-        dispatch.fare = Number((dispatch.mileage * rate).toFixed(2))
+      const car = await Car.findById(booking.car).lean()
+      const driverId = dispatch.driver
+        ? (typeof dispatch.driver === 'object' && dispatch.driver ? dispatch.driver._id : dispatch.driver)
+        : null
+      const driverProfile = driverId ? await Driver.findOne({ user: new mongoose.Types.ObjectId(driverId) }).lean() : null
+
+      //
+      // A charter is billed for the booked period: the trip may end earlier
+      // than planned. When the trip runs longer than planned, the actual
+      // time is used and the overtime fee applies on top of it.
+      //
+      const charterEnd = now.getTime() > booking.to.getTime() ? now : booking.to
+
+      const charter = bookcarsHelper.calculateCharterFare({
+        serviceType: dispatch.serviceType || CharterServiceType.Daily,
+        from: booking.from,
+        to: charterEnd,
+        hourlyPrice: car?.hourlyPrice ?? undefined,
+        dailyPrice: car?.dailyPrice ?? undefined,
+        driverHourlyRate: driverProfile?.hourlyRate ?? undefined,
+        driverDailyRate: driverProfile?.dailyRate ?? undefined,
+        settings: settings ?? undefined,
+      })
+
+      const mileage = bookcarsHelper.calculateMileageFee({
+        kilometres: dispatch.mileage || 0,
+        settings: settings ?? undefined,
+      })
+
+      const items = [...charter.items, ...mileage.items]
+      const total = Number(items.reduce((sum, item) => sum + item.amount, 0).toFixed(2))
+
+      if (total > 0) {
+        dispatch.fare = total
+        dispatch.fees = { items, total }
       }
     }
 
@@ -389,15 +444,71 @@ export const getDrivers = async (req: Request, res: Response) => {
       return
     }
 
-    const drivers = await User.find({
+    const users = await User.find({
       type: { $in: [bookcarsTypes.UserType.Driver, bookcarsTypes.UserType.User] },
       active: true,
       blacklisted: { $ne: true },
     }).select('fullName phone').limit(500).lean()
 
+    const profiles = await Driver.find({ user: { $in: users.map((u) => u._id) } }).lean()
+    const profileByUser = new Map(profiles.map((p) => [p.user.toString(), p]))
+
+    //
+    // The drivers are returned with their profile, so the dispatch board can
+    // show what they can serve: the vehicle ranges, the cities and the
+    // languages of an inbound traveller.
+    //
+    const drivers = users.map((user) => {
+      const profile = profileByUser.get(user._id.toString())
+
+      return {
+        _id: user._id,
+        fullName: user.fullName,
+        phone: user.phone,
+        profile: profile
+          ? {
+            _id: profile._id,
+            languages: profile.languages,
+            vehicleRanges: profile.vehicleRanges,
+            cities: profile.cities,
+            rating: profile.rating,
+            status: profile.status,
+            dailyRate: profile.dailyRate,
+            hourlyRate: profile.hourlyRate,
+          }
+          : null,
+      }
+    })
+
     res.json(drivers)
   } catch (err) {
     logger.error(`[dispatch.getDrivers] ${i18n.t('ERROR')}`, err)
+    res.status(400).send(i18n.t('ERROR') + err)
+  }
+}
+
+/**
+ * List the vehicles that can be booked with a driver.
+ *
+ * The booking search of the rental flow needs a pickup location and a
+ * supplier list: a charter does not, it only needs the fleet.
+ *
+ * @export
+ * @async
+ * @param {Request} req
+ * @param {Response} res
+ */
+export const getCharterCars = async (req: Request, res: Response) => {
+  try {
+    const cars = await Car.find({ available: { $ne: false } })
+      .select('name image seats range dailyPrice hourlyPrice licensePlate locations')
+      .sort({ name: 1 })
+      .limit(200)
+      .lean()
+
+    res.json(cars)
+  } catch (err) {
+    logger.error(`[dispatch.getCharterCars] ${i18n.t('ERROR')}`, err)
     res.status(400).send(i18n.t('ERROR') + err)
   }
 }
@@ -452,7 +563,19 @@ export const getUnassigned = async (req: Request, res: Response) => {
  */
 export const request = async (req: Request, res: Response) => {
   try {
-    const { carId, from, to, purpose, origin, destination } = req.body as bookcarsTypes.RequestTripPayload
+    const {
+      carId,
+      from,
+      to,
+      purpose,
+      origin,
+      destination,
+      serviceType,
+      passengers,
+      luggage,
+      childSeat,
+      notes,
+    } = req.body as bookcarsTypes.RequestTripPayload
 
     if (!carId || !from || !to) {
       res.status(400).send('carId, from and to are required')
@@ -500,6 +623,11 @@ export const request = async (req: Request, res: Response) => {
         purpose,
         origin,
         destination,
+        serviceType: serviceType || CharterServiceType.Daily,
+        passengers,
+        luggage,
+        childSeat: !!childSeat,
+        notes,
         approved: !env.ENABLE_APPROVAL,
         events: [{ status: DispatchStatus.Requested, at: new Date(), operator: sessionUser.fullName }],
       } as bookcarsTypes.DispatchInfo,

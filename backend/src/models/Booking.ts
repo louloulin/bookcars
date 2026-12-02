@@ -175,7 +175,37 @@ const bookingSchema = new Schema<env.Booking>(
           },
           mileage: Number,
           fare: Number,
+          fees: {
+            type: new Schema(
+              {
+                items: {
+                  type: [
+                    new Schema({
+                      code: { type: String, required: true },
+                      amount: { type: Number, required: true },
+                    }, { _id: false }),
+                  ],
+                  default: [],
+                },
+                total: { type: Number, default: 0 },
+              },
+              { _id: false }
+            ),
+          },
           approved: { type: Boolean, default: false },
+          //
+          // The chauffeured service the customer booked. A charter always
+          // comes with a driver: the traveller does not drive.
+          //
+          serviceType: {
+            type: String,
+            enum: Object.values(bookcarsTypes.CharterServiceType),
+            default: bookcarsTypes.CharterServiceType.Daily,
+          },
+          passengers: { type: Number, min: 0 },
+          luggage: { type: Number, min: 0 },
+          childSeat: { type: Boolean, default: false },
+          notes: { type: String, maxlength: 500 },
         },
         { _id: false }
       ),

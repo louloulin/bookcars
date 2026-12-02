@@ -1026,3 +1026,89 @@ export const calculateMileageFee = (params: {
 
   return { items, total }
 }
+
+/**
+ * Calculate the fare of a chauffeured charter.
+ *
+ * A charter is booked with a driver: the traveller does not drive. The base
+ * fare is the vehicle rate of the booked period, and the extra fees (overtime
+ * and mileage beyond the included distance) are added on top of it.
+ *
+ * @param {Object} params
+ * @param {bookcarsTypes.CharterServiceType} params.serviceType
+ * @param {Date} params.from
+ * @param {Date} params.to
+ * @param {number} [params.hourlyPrice] The hourly rate of the vehicle
+ * @param {number} [params.dailyPrice] The daily rate of the vehicle
+ * @param {number} [params.driverHourlyRate] The hourly rate of the driver
+ * @param {number} [params.driverDailyRate] The daily rate of the driver
+ * @param {ChinaFeeSettings} [params.settings]
+ * @returns {bookcarsTypes.ChinaFeeBreakdown}
+ */
+export const calculateCharterFare = (params: {
+  serviceType: bookcarsTypes.CharterServiceType
+  from: Date
+  to: Date
+  hourlyPrice?: number
+  dailyPrice?: number
+  driverHourlyRate?: number
+  driverDailyRate?: number
+  settings?: ChinaFeeSettings
+}): bookcarsTypes.ChinaFeeBreakdown => {
+  const items: bookcarsTypes.ChinaFeeItem[] = []
+  const settings = params.settings || {}
+  const from = params.from.getTime()
+  const to = params.to.getTime()
+  const durationMs = Math.max(to - from, 0)
+  const hours = durationMs / (1000 * 60 * 60)
+  const days = durationMs / (1000 * 60 * 60 * 24)
+
+  const hourlyPrice = Number(params.hourlyPrice) || 0
+  const dailyPrice = Number(params.dailyPrice) || 0
+  const driverHourlyRate = Number(params.driverHourlyRate) || 0
+  const driverDailyRate = Number(params.driverDailyRate) || 0
+
+  // The hours are rounded up: a charter is billed by the started hour.
+  const billableHours = Math.max(Math.ceil(hours), 1)
+  const billableDays = Math.max(Math.ceil(days), 1)
+
+  switch (params.serviceType) {
+    case bookcarsTypes.CharterServiceType.Hourly:
+    case bookcarsTypes.CharterServiceType.Tour: {
+      const amount = (hourlyPrice + driverHourlyRate) * billableHours
+
+      if (amount > 0) {
+        items.push({ code: 'charter', amount: Number(amount.toFixed(2)) })
+      }
+      break
+    }
+    case bookcarsTypes.CharterServiceType.Daily:
+    case bookcarsTypes.CharterServiceType.MultiDay: {
+      const amount = (dailyPrice + driverDailyRate) * billableDays
+
+      if (amount > 0) {
+        items.push({ code: 'charter', amount: Number(amount.toFixed(2)) })
+      }
+      break
+    }
+    case bookcarsTypes.CharterServiceType.AirportTransfer: {
+      // A transfer is billed as a fixed service, whatever the duration.
+      const amount = dailyPrice + driverDailyRate
+
+      if (amount > 0) {
+        items.push({ code: 'airportTransfer', amount: Number(amount.toFixed(2)) })
+      }
+      break
+    }
+    default:
+      break
+  }
+
+  const overtime = calculateOvertimeFee({ returnDate: params.to, bookedTo: params.from, settings })
+
+  items.push(...overtime.items)
+
+  const total = Number(items.reduce((sum, item) => sum + item.amount, 0).toFixed(2))
+
+  return { items, total }
+}

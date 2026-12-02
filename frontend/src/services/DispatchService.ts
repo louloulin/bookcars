@@ -10,6 +10,14 @@ export interface TripsResult {
 }
 
 /**
+ * Get the vehicles that can be booked with a driver.
+ */
+export const getCharterCars = (): Promise<bookcarsTypes.Car[]> =>
+  axiosInstance
+    .get('/api/dispatch/charter-cars', { withCredentials: true })
+    .then((res) => res.data)
+
+/**
  * Submit an internal trip request.
  */
 export const request = (payload: bookcarsTypes.RequestTripPayload): Promise<{ bookingId: string, dispatch: bookcarsTypes.DispatchInfo }> =>

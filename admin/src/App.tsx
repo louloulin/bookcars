@@ -45,6 +45,7 @@ const CreateCountry = lazy(() => import('@/pages/CreateCountry'))
 const UpdateCountry = lazy(() => import('@/pages/UpdateCountry'))
 const Scheduler = lazy(() => import('@/pages/Scheduler'))
 const DispatchBoard = lazy(() => import('@/pages/DispatchBoard'))
+const Drivers = lazy(() => import('@/pages/Drivers'))
 const BankDetails = lazy(() => import('@/pages/BankDetails'))
 const Pricing = lazy(() => import('@/pages/Pricing'))
 
@@ -83,6 +84,7 @@ const router = createBrowserRouter([
       { index: true, element: <Dashboard /> },
       { path: 'bookings', element: <Bookings /> },
       { path: 'dispatch', element: <DispatchBoard /> },
+      { path: 'drivers', element: <Drivers /> },
       { path: 'sign-in', element: <SignIn /> },
       { path: 'activate', element: <Activate /> },
       { path: 'forgot-password', element: <ForgotPassword /> },

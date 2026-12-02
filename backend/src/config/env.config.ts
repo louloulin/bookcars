@@ -1070,6 +1070,20 @@ export interface BankDetails extends Document {
  * @typedef {Setting}
  * @extends {Document}
  */
+export interface Driver extends Document {
+  _id: Types.ObjectId
+  user: Types.ObjectId
+  licenseType?: string
+  licenseExpiry?: Date
+  languages: string[]
+  vehicleRanges: string[]
+  cities: string[]
+  rating: number
+  status: bookcarsTypes.DriverStatus
+  dailyRate: number
+  hourlyRate: number
+}
+
 export interface Setting extends Document {
   _id: Types.ObjectId
   minPickupHours: number
