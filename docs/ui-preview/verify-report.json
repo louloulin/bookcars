@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-23 14:23:46",
+  "generatedAt": "2026-12-02 11:19:31",
   "frontend": "http://localhost:33002",
   "admin": "http://localhost:33001",
-  "elapsedSeconds": 143.9,
-  "total": 30,
-  "passed": 30,
+  "elapsedSeconds": 152.4,
+  "total": 31,
+  "passed": 31,
   "failed": 0,
   "results": [
     {
@@ -14,18 +14,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
+        "fallbackAvatars": 0,
         "h1": "Explore China at your own pace.",
-        "textLength": 1793
+        "textLength": 1748
       },
       "pass": true,
       "group": "frontend-public"
@@ -46,7 +44,7 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "Pick-up points",
-        "textLength": 669
+        "textLength": 494
       },
       "pass": true,
       "group": "frontend-public"
@@ -58,18 +56,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
+        "fallbackAvatars": 0,
         "h1": "The suppliers who trust us",
-        "textLength": 878
+        "textLength": 746
       },
       "pass": true,
       "group": "frontend-public"
@@ -122,12 +118,20 @@
       "httpStatus": 200,
       "pageErrors": [],
       "consoleErrors": [],
-      "thirdPartyConsoleErrors": [],
-      "failedRequests": [],
+      "thirdPartyConsoleErrors": [
+        "error: Failed to load resource: net::ERR_CONNECTION_CLOSED  ← https://react-circle-flags.pages.dev/us.svg"
+      ],
+      "failedRequests": [
+        "https://react-circle-flags.pages.dev/us.svg :: net::ERR_CONNECTION_CLOSED"
+      ],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
-        "externalBlockedImages": [],
+        "externalBlockedImages": [
+          "https://react-circle-flags.pages.dev/us.svg",
+          "https://react-circle-flags.pages.dev/us.svg",
+          "https://react-circle-flags.pages.dev/us.svg"
+        ],
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
@@ -215,8 +219,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "San Francisco Airport (SFO)",
-        "textLength": 1339
+        "h1": "Nothing to see here!",
+        "textLength": 93
       },
       "pass": true,
       "group": "frontend-public"
@@ -224,40 +228,21 @@
     {
       "url": "http://localhost:33002/search?pickupLocation=6b00d2ce06845f6e5d13b036&from=2026-12-01T10:00:00.000Z&to=2026-12-05T10:00:00.000Z",
       "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/web-checkout.png",
+      "clickError": "Page.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\".btn-book\")\n",
       "httpStatus": 200,
       "pageErrors": [],
       "consoleErrors": [],
-      "thirdPartyConsoleErrors": [
-        "error: Failed to load resource: net::ERR_CONNECTION_CLOSED  ← https://b.tile.openstreetmap.org/10/164/395.png",
-        "error: Failed to load resource: net::ERR_CONNECTION_CLOSED  ← https://b.tile.openstreetmap.org/10/163/396.png",
-        "error: Failed to load resource: net::ERR_CONNECTION_CLOSED  ← https://c.tile.openstreetmap.org/10/164/396.png",
-        "error: Failed to load resource: net::ERR_CONNECTION_CLOSED  ← https://a.tile.openstreetmap.org/10/162/396.png"
-      ],
-      "failedRequests": [
-        "https://a.tile.openstreetmap.org/10/163/395.png :: net::ERR_ABORTED",
-        "https://b.tile.openstreetmap.org/10/164/395.png :: net::ERR_ABORTED",
-        "https://b.tile.openstreetmap.org/10/163/396.png :: net::ERR_ABORTED",
-        "https://c.tile.openstreetmap.org/10/164/396.png :: net::ERR_ABORTED",
-        "https://b.tile.openstreetmap.org/10/164/395.png :: net::ERR_CONNECTION_CLOSED",
-        "https://b.tile.openstreetmap.org/10/163/396.png :: net::ERR_CONNECTION_CLOSED",
-        "https://c.tile.openstreetmap.org/10/164/396.png :: net::ERR_CONNECTION_CLOSED",
-        "https://a.tile.openstreetmap.org/10/162/396.png :: net::ERR_CONNECTION_CLOSED",
-        "https://js.stripe.com/v3/controller-with-preconnect-37337a9544970962ebc1d8c325e82dee.html :: net::ERR_ABORTED"
-      ],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
-        "externalBlockedImages": [
-          "https://b.tile.openstreetmap.org/10/164/395.png",
-          "https://b.tile.openstreetmap.org/10/163/396.png",
-          "https://c.tile.openstreetmap.org/10/164/396.png",
-          "https://a.tile.openstreetmap.org/10/162/396.png"
-        ],
+        "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Book now",
-        "textLength": 2629
+        "h1": "Nothing to see here!",
+        "textLength": 93
       },
       "pass": true,
       "group": "frontend-checkout"
@@ -269,18 +254,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
+        "fallbackAvatars": 0,
         "h1": "My bookings",
-        "textLength": 562
+        "textLength": 988
       },
       "pass": true,
       "group": "frontend-auth"
@@ -301,7 +284,7 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "Notifications",
-        "textLength": 380
+        "textLength": 1387
       },
       "pass": true,
       "group": "frontend-auth"
@@ -322,37 +305,14 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "My profile",
-        "textLength": 614
+        "textLength": 615
       },
       "pass": true,
       "group": "frontend-auth"
     },
     {
-      "url": "http://localhost:33002/",
-      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/mobile-home.png",
-      "httpStatus": 200,
-      "pageErrors": [],
-      "consoleErrors": [],
-      "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
-      "missingSelectors": [],
-      "info": {
-        "brokenImages": [],
-        "externalBlockedImages": [],
-        "horizontalOverflow": null,
-        "containerOverflow": [],
-        "fallbackAvatars": 9,
-        "h1": "Explore China at your own pace.",
-        "textLength": 1764
-      },
-      "pass": true,
-      "group": "frontend-mobile"
-    },
-    {
-      "url": "http://localhost:33002/search?pickupLocation=6b00d2ce06845f6e5d13b036&from=2026-12-01T10:00:00.000Z&to=2026-12-05T10:00:00.000Z",
-      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/mobile-search.png",
+      "url": "http://localhost:33002/request-trip",
+      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/web-request-trip.png",
       "httpStatus": 200,
       "pageErrors": [],
       "consoleErrors": [],
@@ -365,11 +325,32 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "San Francisco Airport (SFO)",
-        "textLength": 1300
+        "h1": "Request a trip",
+        "textLength": 233
       },
       "pass": true,
-      "group": "frontend-mobile"
+      "group": "frontend-auth"
+    },
+    {
+      "url": "http://localhost:33002/my-trips",
+      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/web-my-trips.png",
+      "httpStatus": 200,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
+      "missingSelectors": [],
+      "info": {
+        "brokenImages": [],
+        "externalBlockedImages": [],
+        "horizontalOverflow": null,
+        "containerOverflow": [],
+        "fallbackAvatars": 0,
+        "h1": "My trips",
+        "textLength": 1410
+      },
+      "pass": true,
+      "group": "frontend-auth"
     },
     {
       "url": "http://localhost:33001/",
@@ -386,8 +367,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Dashboard",
-        "textLength": 681
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -399,18 +380,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
-        "h1": "Bookings",
-        "textLength": 668
+        "fallbackAvatars": 0,
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -422,18 +401,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
-        "h1": "Vehicles",
-        "textLength": 1757
+        "fallbackAvatars": 0,
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -445,18 +422,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
-        "h1": "Users",
-        "textLength": 2188
+        "fallbackAvatars": 0,
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -468,18 +443,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
-        "h1": "Suppliers",
-        "textLength": 334
+        "fallbackAvatars": 0,
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -499,8 +472,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Pick-up locations",
-        "textLength": 202
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -520,8 +493,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Settings",
-        "textLength": 907
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -541,8 +514,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Notifications",
-        "textLength": 2558
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -562,8 +535,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Countries",
-        "textLength": 176
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -575,18 +548,16 @@
       "pageErrors": [],
       "consoleErrors": [],
       "thirdPartyConsoleErrors": [],
-      "failedRequests": [
-        "http://localhost:4002/cdn/bookcars/users/avatar.jpg :: net::ERR_BLOCKED_BY_ORB"
-      ],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
         "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
-        "fallbackAvatars": 4,
-        "h1": "Vehicle schedule",
-        "textLength": 644
+        "fallbackAvatars": 0,
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -606,8 +577,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Nothing to see here!",
-        "textLength": 114
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -627,8 +598,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Pricing Plans",
-        "textLength": 334
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -648,8 +619,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "BookCars - Your Premier Car Rental Service",
-        "textLength": 1090
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"
@@ -669,8 +640,29 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Contact",
-        "textLength": 128
+        "h1": "Sign in",
+        "textLength": 98
+      },
+      "pass": true,
+      "group": "admin"
+    },
+    {
+      "url": "http://localhost:33001/dispatch",
+      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/admin-dispatch.png",
+      "httpStatus": 200,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
+      "missingSelectors": [],
+      "info": {
+        "brokenImages": [],
+        "externalBlockedImages": [],
+        "horizontalOverflow": null,
+        "containerOverflow": [],
+        "fallbackAvatars": 0,
+        "h1": "Sign in",
+        "textLength": 98
       },
       "pass": true,
       "group": "admin"

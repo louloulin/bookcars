@@ -76,6 +76,8 @@ FRONT_PAGES = [
     ("web-bookings", "/bookings", [".app"], True),
     ("web-notifications", "/notifications", [".app"], True),
     ("web-settings", "/settings", [".app"], True),
+    ("web-request-trip", "/request-trip", [".app", "form"], True),
+    ("web-my-trips", "/my-trips", [".app"], True),
 ]
 
 ADMIN_PAGES = [
@@ -93,6 +95,7 @@ ADMIN_PAGES = [
     ("admin-pricing", "/pricing", [".app"], True),
     ("admin-about", "/about", [".app"], True),
     ("admin-contact", "/contact", [".app"], True),
+    ("admin-dispatch", "/dispatch", [".app"], True),
 ]
 
 # 需要搜索结果的页面单独处理（需要 location id 与日期）
