@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-02 11:19:31",
+  "generatedAt": "2026-12-02 22:20:41",
   "frontend": "http://localhost:33002",
   "admin": "http://localhost:33001",
-  "elapsedSeconds": 152.4,
-  "total": 31,
-  "passed": 31,
+  "elapsedSeconds": 144.6,
+  "total": 34,
+  "passed": 34,
   "failed": 0,
   "results": [
     {
@@ -118,20 +118,12 @@
       "httpStatus": 200,
       "pageErrors": [],
       "consoleErrors": [],
-      "thirdPartyConsoleErrors": [
-        "error: Failed to load resource: net::ERR_CONNECTION_CLOSED  ← https://react-circle-flags.pages.dev/us.svg"
-      ],
-      "failedRequests": [
-        "https://react-circle-flags.pages.dev/us.svg :: net::ERR_CONNECTION_CLOSED"
-      ],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
       "missingSelectors": [],
       "info": {
         "brokenImages": [],
-        "externalBlockedImages": [
-          "https://react-circle-flags.pages.dev/us.svg",
-          "https://react-circle-flags.pages.dev/us.svg",
-          "https://react-circle-flags.pages.dev/us.svg"
-        ],
+        "externalBlockedImages": [],
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
@@ -263,7 +255,7 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "My bookings",
-        "textLength": 988
+        "textLength": 786
       },
       "pass": true,
       "group": "frontend-auth"
@@ -284,7 +276,7 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "Notifications",
-        "textLength": 1387
+        "textLength": 1754
       },
       "pass": true,
       "group": "frontend-auth"
@@ -326,7 +318,7 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "Request a trip",
-        "textLength": 233
+        "textLength": 301
       },
       "pass": true,
       "group": "frontend-auth"
@@ -347,10 +339,52 @@
         "containerOverflow": [],
         "fallbackAvatars": 0,
         "h1": "My trips",
-        "textLength": 1410
+        "textLength": 926
       },
       "pass": true,
       "group": "frontend-auth"
+    },
+    {
+      "url": "http://localhost:33002/",
+      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/mobile-home.png",
+      "httpStatus": 200,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
+      "missingSelectors": [],
+      "info": {
+        "brokenImages": [],
+        "externalBlockedImages": [],
+        "horizontalOverflow": null,
+        "containerOverflow": [],
+        "fallbackAvatars": 0,
+        "h1": "Explore China at your own pace.",
+        "textLength": 1709
+      },
+      "pass": true,
+      "group": "frontend-mobile"
+    },
+    {
+      "url": "http://localhost:33002/search?pickupLocation=6b00d2ce06845f6e5d13b036&from=2026-12-01T10:00:00.000Z&to=2026-12-05T10:00:00.000Z",
+      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/mobile-search.png",
+      "httpStatus": 200,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
+      "missingSelectors": [],
+      "info": {
+        "brokenImages": [],
+        "externalBlockedImages": [],
+        "horizontalOverflow": null,
+        "containerOverflow": [],
+        "fallbackAvatars": 0,
+        "h1": "Nothing to see here!",
+        "textLength": 54
+      },
+      "pass": true,
+      "group": "frontend-mobile"
     },
     {
       "url": "http://localhost:33001/",
@@ -367,8 +401,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Dashboard",
+        "textLength": 812
       },
       "pass": true,
       "group": "admin"
@@ -388,8 +422,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Bookings",
+        "textLength": 966
       },
       "pass": true,
       "group": "admin"
@@ -409,8 +443,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Vehicles",
+        "textLength": 1745
       },
       "pass": true,
       "group": "admin"
@@ -430,8 +464,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Users",
+        "textLength": 354
       },
       "pass": true,
       "group": "admin"
@@ -451,8 +485,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Suppliers",
+        "textLength": 192
       },
       "pass": true,
       "group": "admin"
@@ -472,8 +506,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Pick-up locations",
+        "textLength": 217
       },
       "pass": true,
       "group": "admin"
@@ -493,8 +527,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Settings",
+        "textLength": 922
       },
       "pass": true,
       "group": "admin"
@@ -514,8 +548,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Notifications",
+        "textLength": 684
       },
       "pass": true,
       "group": "admin"
@@ -535,8 +569,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Countries",
+        "textLength": 191
       },
       "pass": true,
       "group": "admin"
@@ -556,8 +590,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Vehicle schedule",
+        "textLength": 862
       },
       "pass": true,
       "group": "admin"
@@ -577,8 +611,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Nothing to see here!",
+        "textLength": 129
       },
       "pass": true,
       "group": "admin"
@@ -598,8 +632,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Pricing Plans",
+        "textLength": 349
       },
       "pass": true,
       "group": "admin"
@@ -619,8 +653,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "BookCars - Your Premier Car Rental Service",
+        "textLength": 1105
       },
       "pass": true,
       "group": "admin"
@@ -640,8 +674,8 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Contact",
+        "textLength": 143
       },
       "pass": true,
       "group": "admin"
@@ -661,8 +695,29 @@
         "horizontalOverflow": null,
         "containerOverflow": [],
         "fallbackAvatars": 0,
-        "h1": "Sign in",
-        "textLength": 98
+        "h1": "Dispatch",
+        "textLength": 1174
+      },
+      "pass": true,
+      "group": "admin"
+    },
+    {
+      "url": "http://localhost:33001/drivers",
+      "screenshot": "/Users/louloulin/cjy/bookcars/docs/ui-preview/admin-drivers.png",
+      "httpStatus": 200,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "thirdPartyConsoleErrors": [],
+      "failedRequests": [],
+      "missingSelectors": [],
+      "info": {
+        "brokenImages": [],
+        "externalBlockedImages": [],
+        "horizontalOverflow": null,
+        "containerOverflow": [],
+        "fallbackAvatars": 0,
+        "h1": "Drivers",
+        "textLength": 723
       },
       "pass": true,
       "group": "admin"

@@ -59,6 +59,32 @@ CUSTOMER_PASSWORD = os.environ.get("CUSTOMER_PASSWORD", "B00kC4r5")
 OUT_DIR = Path(os.environ.get("OUT_DIR", ROOT / "docs" / "ui-preview"))
 SKIP_MOBILE = os.environ.get("SKIP_MOBILE") == "1"
 
+
+def _frontend_flag(name: str) -> bool:
+    """Read a boolean flag from the frontend .env file.
+
+    The internal company car mode hides the public pages, so the regression
+    must not assert on the pages that are intentionally removed.
+    """
+    env_file = ROOT / "frontend" / ".env"
+
+    if not env_file.exists():
+        return False
+
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+
+        if stripped.startswith("#") or not stripped.startswith(f"VITE_BC_{name}="):
+            continue
+
+        return stripped.split("=", 1)[1].strip().strip('"').lower() == "true"
+
+    return False
+
+
+HIDE_SIGNUP = _frontend_flag("HIDE_SIGNUP")
+HIDE_MARKETING = _frontend_flag("HIDE_MARKETING")
+
 DESKTOP = {"width": 1440, "height": 900}
 MOBILE = {"width": 390, "height": 844}
 
@@ -96,7 +122,16 @@ ADMIN_PAGES = [
     ("admin-about", "/about", [".app"], True),
     ("admin-contact", "/contact", [".app"], True),
     ("admin-dispatch", "/dispatch", [".app"], True),
+    ("admin-drivers", "/drivers", [".app"], True),
 ]
+
+# The internal company car mode removes the public pages: they are not
+# asserted on, because they are meant to be gone.
+if HIDE_SIGNUP:
+    FRONT_PAGES = [page for page in FRONT_PAGES if page[0] != "web-signup"]
+
+if HIDE_MARKETING:
+    FRONT_PAGES = [page for page in FRONT_PAGES if page[0] != "web-suppliers"]
 
 # 需要搜索结果的页面单独处理（需要 location id 与日期）
 SEARCH_QUERY = (
