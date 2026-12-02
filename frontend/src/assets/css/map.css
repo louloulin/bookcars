@@ -10,6 +10,11 @@
   background: #eef2ec;
 }
 
+.map.trip-map {
+  min-height: 240px;
+  height: 240px;
+}
+
 /* Leaflet chrome aligned with the BookCars green palette */
 
 .leaflet-container {

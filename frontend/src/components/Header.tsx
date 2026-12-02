@@ -383,6 +383,28 @@ const Header = ({
                     <ListItemText primary={strings.BOOKINGS} />
                   </ListItemButton>
                 )}
+                {isSignedIn && (
+                  <ListItemButton
+                    onClick={() => {
+                      navigate('/my-trips')
+                      handleSideMenuClose()
+                    }}
+                  >
+                    <ListItemIcon><BookingsIcon /></ListItemIcon>
+                    <ListItemText primary={user?.language === 'zh' ? '我的用车行程' : 'My trips'} />
+                  </ListItemButton>
+                )}
+                {isSignedIn && (
+                  <ListItemButton
+                    onClick={() => {
+                      navigate('/request-trip')
+                      handleSideMenuClose()
+                    }}
+                  >
+                    <ListItemIcon><BookingsIcon /></ListItemIcon>
+                    <ListItemText primary={user?.language === 'zh' ? '申请用车' : 'Request a trip'} />
+                  </ListItemButton>
+                )}
                 {!env.HIDE_SUPPLIERS && (
                   <ListItemButton
                     onClick={() => {

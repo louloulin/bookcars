@@ -137,6 +137,50 @@ const bookingSchema = new Schema<env.Booking>(
       ),
       default: undefined,
     },
+    //
+    // Internal dispatch (company car) lifecycle. This is independent from
+    // the rental payment status: it tracks the assigned driver, the trip
+    // points and the driver's live location.
+    //
+    dispatch: {
+      type: new Schema(
+        {
+          requester: { type: Schema.Types.ObjectId, ref: 'User' },
+          driver: { type: Schema.Types.ObjectId, ref: 'User', index: true },
+          status: {
+            type: String,
+            enum: Object.values(bookcarsTypes.DispatchStatus),
+            default: bookcarsTypes.DispatchStatus.Requested,
+          },
+          purpose: { type: String, maxlength: 200 },
+          origin: new Schema({ address: String, latitude: Number, longitude: Number }, { _id: false }),
+          destination: new Schema({ address: String, latitude: Number, longitude: Number }, { _id: false }),
+          driverLocation: new Schema({ latitude: Number, longitude: Number, at: Date }, { _id: false }),
+          events: {
+            type: [
+              new Schema(
+                {
+                  status: { type: String, enum: Object.values(bookcarsTypes.DispatchStatus), required: true },
+                  at: { type: Date, required: true },
+                  operator: String,
+                  latitude: Number,
+                  longitude: Number,
+                  odometer: Number,
+                  note: String,
+                },
+                { _id: false }
+              ),
+            ],
+            default: [],
+          },
+          mileage: Number,
+          fare: Number,
+          approved: { type: Boolean, default: false },
+        },
+        { _id: false }
+      ),
+      default: undefined,
+    },
     invoice: {
       type: new Schema({
         title: { type: String, required: true, maxlength: 160 },

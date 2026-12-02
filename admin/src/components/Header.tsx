@@ -324,6 +324,15 @@ const Header = ({
                 </ListItem>
                 <ListItem
                   onClick={() => {
+                    navigate('/dispatch')
+                    handleSideMenuClose()
+                  }}
+                >
+                  <ListItemIcon><RouteOutlined /></ListItemIcon>
+                  <ListItemText primary={user?.language === 'zh' ? '派车调度' : 'Dispatch'} />
+                </ListItem>
+                <ListItem
+                  onClick={() => {
                     navigate('/scheduler')
                     handleSideMenuClose()
                   }}
@@ -440,6 +449,7 @@ const Header = ({
             <nav className="workspace-nav" aria-label={strings.DASHBOARD}>
               <NavLink to="/" end>{strings.DASHBOARD}</NavLink>
               <NavLink to="/bookings">{strings.BOOKINGS}</NavLink>
+              <NavLink to="/dispatch">{user?.language === 'zh' ? '派车调度' : 'Dispatch'}</NavLink>
               <NavLink to="/scheduler">{strings.SCHEDULER}</NavLink>
               <NavLink to="/cars">{strings.CARS}</NavLink>
               <NavLink to="/locations">{strings.LOCATIONS}</NavLink>

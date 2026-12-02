@@ -555,6 +555,12 @@ export const IPINFO_DEFAULT_COUNTRY = __env__('BC_IPINFO_DEFAULT_COUNTRY', false
 export const ENABLE_SENTRY = helper.StringToBoolean(__env__('BC_ENABLE_SENTRY', false, 'false'))
 
 /**
+ * Whether internal trips require an approval before they can be dispatched.
+ * Disabled by default; enables the approval step in the internal trip flow.
+ */
+export const ENABLE_APPROVAL = helper.StringToBoolean(__env__('BC_ENABLE_APPROVAL', false, 'false'))
+
+/**
  * The Sentry DSN (Data Source Name) used to identify your backend project.
  *
  * @type {string}
@@ -735,6 +741,7 @@ export interface Booking extends Document {
   price: number
   paidAmount?: number
   fees?: bookcarsTypes.ChinaFeeBreakdown
+  dispatch?: bookcarsTypes.DispatchInfo
   sessionId?: string
   paymentIntentId?: string
   customerId?: string

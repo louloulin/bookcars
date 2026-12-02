@@ -27,6 +27,8 @@ const Checkout = lazy(() => import('@/pages/Checkout'))
 const CheckoutSession = lazy(() => import('@/pages/CheckoutSession'))
 const Bookings = lazy(() => import('@/pages/Bookings'))
 const Booking = lazy(() => import('@/pages/Booking'))
+const MyTrips = lazy(() => import('@/pages/MyTrips'))
+const RequestTrip = lazy(() => import('@/pages/RequestTrip'))
 const Settings = lazy(() => import('@/pages/Settings'))
 const Notifications = lazy(() => import('@/pages/Notifications'))
 const ToS = lazy(() => import('@/pages/ToS'))
@@ -87,6 +89,8 @@ const router = createBrowserRouter([
       { path: 'checkout-session/:sessionId', element: <CheckoutSession /> },
       { path: 'bookings', element: <Bookings /> },
       { path: 'booking', element: <Booking /> },
+      { path: 'my-trips', element: <MyTrips /> },
+      { path: 'request-trip', element: <RequestTrip /> },
       { path: 'settings', element: <Settings /> },
       { path: 'notifications', element: <Notifications /> },
       { path: 'change-password', element: <ChangePassword /> },

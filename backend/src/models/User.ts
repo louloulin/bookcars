@@ -105,6 +105,7 @@ const userSchema = new Schema<env.User>(
         bookcarsTypes.UserType.Admin,
         bookcarsTypes.UserType.Supplier,
         bookcarsTypes.UserType.User,
+        bookcarsTypes.UserType.Driver,
       ],
       default: bookcarsTypes.UserType.User,
     },

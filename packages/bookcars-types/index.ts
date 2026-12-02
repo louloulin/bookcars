@@ -2,6 +2,7 @@ export enum UserType {
   Admin = 'admin',
   Supplier = 'supplier',
   User = 'user',
+  Driver = 'driver',
 }
 
 export enum AppType {
@@ -55,6 +56,118 @@ export enum BookingStatus {
   PaidInFull = 'paidInFull',
   Reserved = 'reserved',
   Cancelled = 'cancelled',
+}
+
+/**
+ * Internal dispatch (company car) status of a booking.
+ * This is independent from the rental payment status: it tracks the
+ * lifecycle of the trip itself.
+ */
+export enum DispatchStatus {
+  Requested = 'requested',
+  Dispatched = 'dispatched',
+  Accepted = 'accepted',
+  Arrived = 'arrived',
+  InTrip = 'inTrip',
+  Completed = 'completed',
+  Cancelled = 'cancelled',
+}
+
+export interface GeoPoint {
+  address?: string
+  latitude: number
+  longitude: number
+}
+
+export interface DispatchEvent {
+  status: DispatchStatus
+  at: Date
+  operator?: string
+  latitude?: number
+  longitude?: number
+  odometer?: number
+  note?: string
+}
+
+export interface DriverLocation {
+  latitude: number
+  longitude: number
+  at: Date
+}
+
+export interface DispatchInfo {
+  requester?: string | User
+  driver?: string | User
+  status: DispatchStatus
+  purpose?: string
+  origin?: GeoPoint
+  destination?: GeoPoint
+  driverLocation?: DriverLocation
+  events: DispatchEvent[]
+  mileage?: number
+  fare?: number
+  approved?: boolean
+}
+
+export interface AssignDispatchPayload {
+  bookingId: string
+  driverId: string
+}
+
+export enum DriverAction {
+  Accept = 'accept',
+  Arrive = 'arrive',
+  Start = 'start',
+  Complete = 'complete',
+  Cancel = 'cancel',
+}
+
+export interface DriverActionPayload {
+  bookingId: string
+  action: DriverAction
+  latitude?: number
+  longitude?: number
+  odometer?: number
+  note?: string
+}
+
+export interface DriverLocationPayload {
+  bookingId: string
+  latitude: number
+  longitude: number
+}
+
+export interface RequestTripPayload {
+  carId: string
+  from: string | Date
+  to: string | Date
+  purpose?: string
+  origin?: GeoPoint
+  destination?: GeoPoint
+}
+
+export interface ApproveDispatchPayload {
+  bookingId: string
+  approved: boolean
+}
+
+export interface DispatchReportItem {
+  id: string
+  label: string
+  trips: number
+  mileage: number
+  fare: number
+}
+
+export interface DispatchReport {
+  totalTrips: number
+  completedTrips: number
+  activeTrips: number
+  totalMileage: number
+  totalFare: number
+  byCar: DispatchReportItem[]
+  byDriver: DispatchReportItem[]
+  byStatus: Record<string, number>
 }
 
 export enum Mileage {
@@ -173,6 +286,7 @@ export interface Booking {
   //
   paidAmount?: number
   fees?: ChinaFeeBreakdown
+  dispatch?: DispatchInfo
   sessionId?: string
   paymentIntentId?: string
   customerId?: string
