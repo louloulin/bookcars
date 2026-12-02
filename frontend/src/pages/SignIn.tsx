@@ -22,6 +22,7 @@ import Layout from '@/components/Layout'
 import SocialLogin from '@/components/SocialLogin'
 import Footer from '@/components/Footer'
 import { schema, FormFields } from '@/models/SignInForm'
+import env from '@/config/env.config'
 import PasswordInput from '@/components/PasswordInput'
 
 import '@/assets/css/signin.css'
@@ -164,9 +165,11 @@ const SignIn = () => {
             <SocialLogin />
 
             <div className="signin-buttons">
-              <Button variant="outlined" color="primary" onClick={() => navigate('/sign-up')} className="btn-margin btn-margin-bottom">
-                {suStrings.SIGN_UP}
-              </Button>
+              {!env.HIDE_SIGNUP && (
+                <Button variant="outlined" color="primary" onClick={() => navigate('/sign-up')} className="btn-margin btn-margin-bottom">
+                  {suStrings.SIGN_UP}
+                </Button>
+              )}
               <Button type="submit" variant="contained" className="btn-primary btn-margin btn-margin-bottom" disabled={isSubmitting}>
                 {strings.SIGN_IN}
               </Button>

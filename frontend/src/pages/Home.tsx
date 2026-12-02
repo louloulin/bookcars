@@ -34,7 +34,7 @@ const Home = () => {
 
   const onLoad = async () => {
     const [suppliers, countries, locations] = await Promise.all([
-      env.HIDE_SUPPLIERS ? [] : SupplierService.getAllSuppliers(),
+      env.HIDE_SUPPLIERS || env.HIDE_MARKETING ? [] : SupplierService.getAllSuppliers(),
       CountryService.getCountriesWithLocations('', true, env.MIN_LOCATIONS),
       LocationService.getLocationsWithPosition(),
     ])
@@ -71,7 +71,9 @@ const Home = () => {
             <div className="home-hero-stats">
               <div><strong>{locations.length}</strong><span>{chinese ? '取车地点' : 'pickup locations'}</span></div>
               <div><strong>{countries.length}</strong><span>{chinese ? '目的地' : 'destinations'}</span></div>
-              <div><strong>{suppliers.length}</strong><span>{chinese ? '合作车行' : 'partner suppliers'}</span></div>
+              {!env.HIDE_MARKETING && (
+                <div><strong>{suppliers.length}</strong><span>{chinese ? '合作车行' : 'partner suppliers'}</span></div>
+              )}
             </div>
           </div>
           <a className="home-photo-caption" href="https://www.pexels.com/photo/winding-mountain-road-in-tianmen-national-park-34683518/" target="_blank" rel="noreferrer">
@@ -167,7 +169,7 @@ const Home = () => {
           </section>
         )}
 
-        {suppliers.length > 3 && (
+        {!env.HIDE_MARKETING && suppliers.length > 3 && (
           <section className="home-shell home-section" aria-labelledby="suppliers-heading">
             <div className="home-section-heading"><h2 id="suppliers-heading">{strings.SUPPLIERS_TITLE}</h2></div>
             <SupplierCarrousel suppliers={suppliers} />

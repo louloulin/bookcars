@@ -295,7 +295,7 @@ const Checkout = () => {
       let _customerId: string | undefined
       let _sessionId: string | undefined
       let _clientSecret: string | null = null
-      if (!payLater) {
+      if (!payLater && !env.HIDE_PAYMENT) {
         if (env.PAYMENT_GATEWAY === bookcarsTypes.PaymentGateway.Stripe) {
           const name = bookcarsHelper.truncateString(`${env.WEBSITE_NAME} - ${car.name}`, StripeService.ORDER_NAME_MAX_LENGTH)
           const _description = `${env.WEBSITE_NAME} - ${car.name} - ${daysLabel} - ${pickupLocation._id === dropOffLocation._id ? pickupLocation.name : `${pickupLocation.name} - ${dropOffLocation.name}`}`
@@ -331,10 +331,10 @@ const Checkout = () => {
         driver,
         booking,
         additionalDriver: _additionalDriver,
-        payLater: !!data.payLater,
+        payLater: !!data.payLater || env.HIDE_PAYMENT,
         sessionId: _sessionId,
         customerId: _customerId,
-        payPal: env.PAYMENT_GATEWAY === bookcarsTypes.PaymentGateway.PayPal,
+        payPal: env.PAYMENT_GATEWAY === bookcarsTypes.PaymentGateway.PayPal && !env.HIDE_PAYMENT,
       }
 
       const { status, bookingId: _bookingId } = await BookingService.checkout(payload)
@@ -342,7 +342,7 @@ const Checkout = () => {
       if (status === 200) {
         setBookingId(_bookingId)
         setSessionId(_sessionId)
-        if (payLater) {
+        if (payLater || env.HIDE_PAYMENT) {
           setVisible(false)
           setSuccess(true)
         } else if (env.PAYMENT_GATEWAY === bookcarsTypes.PaymentGateway.PayPal) {
@@ -983,7 +983,7 @@ const Checkout = () => {
                               />
                             )}
                             {
-                              car.deposit > 0 && (
+                              !env.HIDE_PAYMENT && car.deposit > 0 && (
                                 <FormControlLabel
                                   value="payDeposit"
                                   control={<Radio />}
@@ -999,7 +999,7 @@ const Checkout = () => {
                               )
                             }
                             {
-                              depositPrice > 0 && (
+                              !env.HIDE_PAYMENT && depositPrice > 0 && (
                                 <FormControlLabel
                                   value="payOnline"
                                   control={<Radio />}
@@ -1073,7 +1073,7 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    {(!car.supplier.payLater || !payLater) && (
+                    {!env.HIDE_PAYMENT && (!car.supplier.payLater || !payLater) && (
                       env.PAYMENT_GATEWAY === bookcarsTypes.PaymentGateway.Stripe
                         ? (
                           clientSecret && (

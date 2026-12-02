@@ -159,6 +159,22 @@ const env = {
    */
   MIN_LOCATIONS: Number.parseInt(String(import.meta.env.VITE_BC_MIN_LOCATIONS), 10) || 4,
   HIDE_SUPPLIERS: (import.meta.env.VITE_BC_HIDE_SUPPLIERS && import.meta.env.VITE_BC_HIDE_SUPPLIERS.toLowerCase()) === 'true',
+  /**
+   * Hide the online payment options (Stripe / PayPal). Enabled for an
+   * internal company car system, where the trips are only accounted for and
+   * never charged online.
+   */
+  HIDE_PAYMENT: (import.meta.env.VITE_BC_HIDE_PAYMENT && import.meta.env.VITE_BC_HIDE_PAYMENT.toLowerCase()) === 'true',
+  /**
+   * Hide the public sign-up. Enabled for an internal system, where the
+   * accounts are created by the administrator only.
+   */
+  HIDE_SIGNUP: (import.meta.env.VITE_BC_HIDE_SIGNUP && import.meta.env.VITE_BC_HIDE_SIGNUP.toLowerCase()) === 'true',
+  /**
+   * Hide the public marketing content: the supplier pages and the
+   * promotional blocks of the home page.
+   */
+  HIDE_MARKETING: (import.meta.env.VITE_BC_HIDE_MARKETING && import.meta.env.VITE_BC_HIDE_MARKETING.toLowerCase()) === 'true',
   MAP_LATITUDE: Number(String(import.meta.env.VITE_BC_MAP_LATITUDE || '34.0268755')),
   MAP_LONGITUDE: Number(String(import.meta.env.VITE_BC_MAP_LONGITUDE || '1.6528399999999976')),
   MAP_ZOOM: Number(String(import.meta.env.VITE_BC_MAP_ZOOM || '5')),

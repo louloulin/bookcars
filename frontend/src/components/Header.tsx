@@ -490,15 +490,17 @@ const Header = ({
                       <ListItemIcon><LoginIcon /></ListItemIcon>
                       <ListItemText primary={strings.SIGN_IN} />
                     </ListItemButton>
-                    <ListItemButton
-                      onClick={() => {
-                        navigate(`/sign-up?d=${Date.now()}`)
-                        handleSideMenuClose()
-                      }}
-                    >
-                      <ListItemIcon><SignUpIcon /></ListItemIcon>
-                      <ListItemText primary={suStrings.SIGN_UP} />
-                    </ListItemButton>
+                    {!env.HIDE_SIGNUP && (
+                      <ListItemButton
+                        onClick={() => {
+                          navigate(`/sign-up?d=${Date.now()}`)
+                          handleSideMenuClose()
+                        }}
+                      >
+                        <ListItemIcon><SignUpIcon /></ListItemIcon>
+                        <ListItemText primary={suStrings.SIGN_UP} />
+                      </ListItemButton>
+                    )}
                   </>
                 )}
               </List>
@@ -518,7 +520,7 @@ const Header = ({
                   </div>
                 </Button>
               )}
-              {!hideSignin && !isSignedIn && isLoaded && (
+              {!env.HIDE_SIGNUP && !hideSignin && !isSignedIn && isLoaded && (
                 <Button
                   variant="contained"
                   size="medium"
