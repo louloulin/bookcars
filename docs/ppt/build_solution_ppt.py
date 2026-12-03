@@ -296,7 +296,7 @@ for label, cx in steps:
 for cx in [6.45, 7.65, 8.85, 10.05, 11.25]:
     arrow(s, Inches(cx), Inches(3.76), Inches(0.16), Inches(0.16), RGBColor(0x5E, 0x8A, 0x74))
 
-shot(s, "cn-dispatch-charter", Inches(5.35), Inches(4.3), Inches(7.35),
+shot(s, "zh-dispatch-board", Inches(5.35), Inches(4.3), Inches(7.35),
      max_h=Inches(2.02), crop=(52, 322))
 text(s, Inches(5.35), Inches(6.44), Inches(7.35), Inches(0.3),
      "派车调度看板实拍：报表概况、待派车列表与包车服务类型", size=10, color=RGBColor(0x8F, 0xAA, 0x9C))
@@ -425,7 +425,7 @@ for i, (name, desc) in enumerate(needs):
     text(s, Inches(6.42), y + Inches(0.17), Inches(2.0), Inches(0.28),
          desc, size=10, color=INK_SOFT)
 
-shot(s, "cn-request-charter", Inches(0.62), Inches(4.26), Inches(4.2),
+shot(s, "zh-request-charter", Inches(0.62), Inches(4.26), Inches(4.2),
      "下单页实拍：服务类型、车辆与随车需求", max_h=Inches(2.5))
 card(s, Inches(8.78), Inches(4.26), Inches(3.94), Inches(2.5), "为什么这样设计",
      "把「游客临时想起的需求」前置到下单环节，避免到了上车点才发现座位不够、"
@@ -470,7 +470,7 @@ text(s, Inches(7.55), Inches(2.44), Inches(5.17), Inches(1.6),
          "客服与门店可随时查到订单当前停在哪一步",
      ]), size=11.5, color=INK_SOFT, spacing=1.32)
 
-shot(s, "cn-dispatch-board", Inches(7.55), Inches(4.2), Inches(5.17),
+shot(s, "zh-dispatch-board", Inches(7.55), Inches(4.2), Inches(5.17),
      "看板实拍：全部行程与推进状态一览", max_h=Inches(2.35))
 footer(s, nxt())
 
@@ -480,7 +480,7 @@ s = add_slide()
 header(s, "05 · 供给与运力", "把车和司机组织成可调度的运力",
        "供给不再是「某台车」，而是「某个能胜任这趟行程的司机 + 车」")
 
-shot(s, "cn-driver-profiles", Inches(0.62), Inches(2.0), Inches(6.35),
+shot(s, "zh-driver-profiles", Inches(0.62), Inches(2.0), Inches(6.35),
      "司机档案实拍：驾照、语言、可服务车型、覆盖城市、评分与费率", max_h=Inches(3.15))
 
 text(s, Inches(7.3), Inches(2.0), Inches(5.42), Inches(0.3),
@@ -514,7 +514,7 @@ s = add_slide()
 header(s, "06 · 调度", "调度员的一天",
        "一块看板覆盖待派、进行中与已完成的全部行程")
 
-shot(s, "cn-dispatch-charter", Inches(0.62), Inches(2.0), Inches(7.3),
+shot(s, "zh-dispatch-board", Inches(0.62), Inches(2.0), Inches(7.3),
      "派车看板实拍：待派车列表、服务类型徽章与随车需求", max_h=Inches(3.3))
 
 text(s, Inches(8.25), Inches(2.0), Inches(4.47), Inches(0.3),
@@ -540,7 +540,7 @@ s = add_slide()
 header(s, "07 · 司机履约", "司机端",
        "司机只做三件事：接单、按行程开车、如实记录")
 
-shot(s, "cn-my-trips-charter", Inches(0.62), Inches(2.0), Inches(6.35),
+shot(s, "zh-my-trips", Inches(0.62), Inches(2.0), Inches(6.35),
      "司机端实拍：行程卡显示服务类型与随车需求", max_h=Inches(3.1))
 
 text(s, Inches(7.3), Inches(2.0), Inches(5.42), Inches(0.3),
@@ -586,11 +586,11 @@ for i, (t, d, accent) in enumerate(items):
     y = Inches(2.0 + (i // 3) * 1.52)
     card(s, x, y, Inches(3.9), Inches(1.38), t, d, accent=accent, bsize=11)
 
-shot(s, "cn-contract-preview", Inches(0.62), Inches(5.12), Inches(3.4),
-     "合同实拍", max_h=Inches(1.5))
-shot(s, "cn-invoice-admin", Inches(4.3), Inches(5.12), Inches(3.4),
-     "发票登记实拍", max_h=Inches(1.5))
-card(s, Inches(8.0), Inches(5.12), Inches(4.72), Inches(1.5), "口径",
+shot(s, "zh-contract", Inches(0.62), Inches(5.12), Inches(4.3),
+     "合同实拍：租赁双方、车辆与取还车安排", max_h=Inches(1.5), crop=(200, 700))
+shot(s, "zh-invoice-admin", Inches(5.1), Inches(5.12), Inches(3.4),
+     "发票登记实拍：抬头、税号与发票号码", max_h=Inches(1.5))
+card(s, Inches(8.78), Inches(5.12), Inches(3.94), Inches(1.5), "口径",
      "保障能力不做对外承诺，只作为内部交付标准逐项落实。\n\n"
      "合同与发票在订单完成后即可生成与登记，不需要额外的人工整理。",
      accent=INK_MUTED, bsize=10.5)
@@ -623,7 +623,7 @@ text(s, Inches(6.92), Inches(2.36), Inches(5.8), Inches(1.9),
          "营收口径只认实际发生额，未付款订单不计入",
      ]), size=11.5, color=INK_SOFT, spacing=1.32)
 
-shot(s, "admin-dashboard", Inches(0.62), Inches(4.62), Inches(6.0),
+shot(s, "zh-dashboard", Inches(0.62), Inches(4.62), Inches(6.0),
      "运营看板实拍：订单、营收与车队概览", max_h=Inches(2.15))
 card(s, Inches(6.92), Inches(4.62), Inches(5.8), Inches(2.15), "与对外平台的区别",
      bullet_list([
@@ -652,9 +652,9 @@ for i, (t, d, accent) in enumerate(caps):
     y = Inches(2.0 + (i // 3) * 1.52)
     card(s, x, y, Inches(3.9), Inches(1.38), t, d, accent=accent, bsize=11)
 
-shot(s, "admin-scheduler", Inches(0.62), Inches(5.12), Inches(4.2),
+shot(s, "zh-scheduler", Inches(0.62), Inches(5.12), Inches(4.2),
      "车辆排程实拍", max_h=Inches(1.5))
-shot(s, "cn-converge-checkout", Inches(5.1), Inches(5.12), Inches(3.4),
+shot(s, "zh-checkout", Inches(5.1), Inches(5.12), Inches(3.4),
      "形态收敛后的结算页", max_h=Inches(1.5))
 card(s, Inches(8.78), Inches(5.12), Inches(3.94), Inches(1.5), "说明",
      "以上能力已在系统中就位，可随业务形态取舍。\n\n"
